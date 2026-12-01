@@ -9,7 +9,7 @@ function LoginPage() {
 
     const navigate = useNavigate()
 
-    const loginToStore = useAuthStore((state) => state.setLogin)
+    const loginToStore = useAuthStore((state) => state.login)
 
     const handleLogin = async () => {
         try {
@@ -20,7 +20,8 @@ function LoginPage() {
 
             loginToStore(
                 response.accessToken,
-                response.nickname
+                response.nickname,
+                response.region_code
             )
 
             navigate('/')

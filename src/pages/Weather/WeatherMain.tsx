@@ -1,5 +1,60 @@
+import { NavLink } from 'react-router-dom'
+import { getWeather, type WeatherData } from '../../api/weatherApi'
+import {
+    getWeatherDescription,
+    getWeatherEmoji,
+} from '../../layout/WeatherIcon'
+import { useEffect, useState } from 'react'
+import useAuthStore from '../../stores/authStore'
+
+const regions = [
+    { code: '11', name: '서울특별시' },
+    { code: '21', name: '부산광역시' },
+    { code: '22', name: '대구광역시' },
+    { code: '23', name: '인천광역시' },
+    { code: '24', name: '광주광역시' },
+    { code: '25', name: '대전광역시' },
+    { code: '26', name: '울산광역시' },
+    { code: '29', name: '세종특별자치시' },
+    { code: '31', name: '경기도' },
+    { code: '32', name: '강원특별자치도' },
+    { code: '33', name: '충청북도' },
+    { code: '34', name: '충청남도' },
+    { code: '35', name: '전북특별자치도' },
+    { code: '36', name: '전라남도' },
+    { code: '37', name: '경상북도' },
+    { code: '38', name: '경상남도' },
+    { code: '39', name: '제주특별자치도' },
+]
 
 function WeatherMain() {
+
+    const isLoggedIn = useAuthStore((state) => state.isLoggedIn)
+    const regionCode = useAuthStore((state) => state.regionCode)
+
+    const [selectedRegion, setSelectedRegion] = useState(
+        isLoggedIn && regionCode ? regionCode : '11'
+    )
+
+    const [weatherData, setWeatherData] = useState<WeatherData[]>([])
+
+    const handleRegionChange = (code: string) => {
+        setSelectedRegion(code)
+    }
+
+    useEffect(() => {
+        const fetchWeather = async () => {
+            try {
+                const data = await getWeather(selectedRegion)
+                setWeatherData(data)
+            } catch (error) {
+                console.error('날씨 정보를 불러오지 못했습니다.', error)
+            }
+        }
+
+        fetchWeather()
+    }, [selectedRegion])
+
     return (
         <div className="main-content">
 
@@ -21,7 +76,23 @@ function WeatherMain() {
             <section className="content-box">
                 <h2 className="section-title">오늘의 날씨</h2>
 
-                <table>
+                <div style={{marginBottom: '5px', textAlign: 'right'}}>
+                    <label htmlFor="region" className="small-text"> 지역 선택 &ensp; </label>
+
+                    <select
+                        id="region"
+                        value={selectedRegion}
+                        onChange={(e) => handleRegionChange(e.target.value)}
+                    >
+                        {regions.map((region) => (
+                            <option key={region.code} value={region.code}>
+                                {region.name}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+
+                <table className="weather-table">
                     <thead>
                     <tr>
                         <th>시간</th>
@@ -32,21 +103,43 @@ function WeatherMain() {
                     </thead>
 
                     <tbody>
-                    <tr>
-                        <td>09:00</td>
-                        <td>맑음</td>
-                        <td>18℃</td>
-                        <td>10%</td>
-                    </tr>
-
-                    <tr>
-                        <td>12:00</td>
-                        <td>구름 조금</td>
-                        <td>22℃</td>
-                        <td>20%</td>
-                    </tr>
+                    {weatherData.slice(0, 5).map((weather) => (
+                        <tr key={weather.time}>
+                            <td
+                                style={{
+                                    color: new Date(weather.time).getHours() === 0
+                                        ? 'var(--color-accent)'
+                                        : 'inherit',
+                                }}
+                            >
+                                {new Date(weather.time).toLocaleTimeString(
+                                    'ko-KR',
+                                    {
+                                        hour: '2-digit',
+                                        minute: '2-digit',
+                                        hour12: false,
+                                    }
+                                )}
+                            </td>
+                            <td>
+                                {getWeatherEmoji(weather.weather_code)}{' '}
+                                <span className="small-text">
+                                    {getWeatherDescription(weather.weather_code)}
+                                </span>
+                            </td>
+                            <td>{weather.temperature}℃</td>
+                            <td>{weather.precipitation_probability}%</td>
+                        </tr>
+                    ))}
                     </tbody>
                 </table>
+
+                <div style={{ textAlign: 'right', marginTop: '10px' }}>
+                    <NavLink to="/weather/weather" className="text-link">
+                        날씨 상세 페이지로 이동 &gt;&gt;
+                    </NavLink>
+                </div>
+
             </section>
 
             {/* 오늘의 날씨 안내 */}

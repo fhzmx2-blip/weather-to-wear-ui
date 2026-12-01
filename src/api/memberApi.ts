@@ -25,6 +25,7 @@ export interface LoginRequest {
 export interface LoginResponse {
     accessToken: string
     nickname: string
+    region_code: string
 }
 
 // 회원가입

@@ -2,21 +2,34 @@
 import { create } from 'zustand'
 
 interface AuthState {
-    accessToken: string
-    nickname: string
-    setLogin: (accessToken: string, nickname: string) => void
+    accessToken: string | null
+    nickname: string | null
+    regionCode: string | null
+    isLoggedIn: boolean
+
+    login: (accessToken: string, nickname: string, regionCode: string) => void
     logout: () => void
 }
 
 const useAuthStore = create<AuthState>((set) => ({
-    accessToken: '',
-    nickname: '',
+    accessToken: null,
+    nickname: null,
+    regionCode: null,
+    isLoggedIn: false,
 
-    setLogin: (accessToken, nickname) =>
-        set({ accessToken, nickname }),
+    login: (accessToken, nickname, regionCode) => set({
+        accessToken,
+        nickname,
+        regionCode,
+        isLoggedIn: true,
+    }),
 
-    logout: () =>
-        set({ accessToken: '', nickname: '' }),
+    logout: () => set({
+        accessToken: null,
+        nickname: null,
+        regionCode: null,
+        isLoggedIn: false,
+    }),
 }))
 
 export default useAuthStore
