@@ -1,5 +1,5 @@
 function WeatherResult() {
-    return <></>
+    return <h1>옷</h1>
 }
 
 export default WeatherResult

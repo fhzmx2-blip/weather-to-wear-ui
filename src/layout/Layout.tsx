@@ -4,7 +4,7 @@ import Footer from './Footer'
 
 function Layout() {
     return (
-        <>
+        <div className="page-layout">
             <Header />
 
             <main className="page-container">
@@ -12,7 +12,7 @@ function Layout() {
             </main>
 
             <Footer />
-        </>
+        </div>
     )
 }
 

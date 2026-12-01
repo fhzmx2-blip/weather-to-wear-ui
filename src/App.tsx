@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Layout from './layout/Layout'
 
 import WeatherMain from './pages/Weather/WeatherMain'
+import WeatherOnly from "./pages/Weather/WeatherOnly.tsx";
 import WeatherResult from './pages/Weather/WeatherResult'
 
 import LoginPage from './pages/auth/LoginPage'
@@ -17,12 +18,15 @@ import MyPage from './pages/mypage/MyPage'
 import MyPostPage from './pages/mypage/MyPostPage'
 import MyCommentPage from './pages/mypage/MyCommentPage'
 
+
 function App() {
     return (
         <BrowserRouter>
             <Routes>
                 <Route element={<Layout />}>
                     <Route path="/" element={<WeatherMain />} />
+                    <Route path="/weather" element={<WeatherMain />} />
+                    <Route path="/weather/weather" element={<WeatherOnly />} />
                     <Route path="/weather/result" element={<WeatherResult />} />
 
                     <Route path="/login" element={<LoginPage />} />

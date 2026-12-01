@@ -1,59 +1,163 @@
+
 .main-content {
     width: 100%;
+    max-width: 1200px;
     min-height: 300px;
-    padding: 20px;
+    margin: 0 auto;
+    padding: 40px 32px 60px;
 }
 
-.main-content h1 {
+
+.intro-section {
+    padding: 44px 40px;
+    margin-bottom: 64px;
+    background-color: var(--color-sky);
+    border-radius: 20px;
+}
+
+.intro-label {
+    margin: 0 0 12px;
+    color: #438fd2;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.intro-section h1 {
+    margin: 0 0 16px;
+    color: var(--color-primary);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -1px;
+}
+
+.intro-section p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 20px;
+    color: var(--color-primary);
     font-size: 24px;
     font-weight: 700;
-    color: var(--color-primary);
-    margin: 0 0 24px 0;
 }
+
+.section-title::before {
+    content: "";
+    width: 4px;
+    height: 26px;
+    flex-shrink: 0;
+    background-color: var(--color-accent);
+    border-radius: 2px;
+}
+
 
 .content-box {
     width: 100%;
-    max-width: 1000px;
-    padding: 24px;
-    margin-bottom: 20px;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-}
-
-.content-box h2 {
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--color-primary);
-    margin: 0 0 16px 0;
+    margin-bottom: 56px;
 }
 
 .content-box p {
-    font-size: 15px;
-    line-height: 1.8;
-    color: var(--color-text);
     margin: 0;
+    color: var(--color-text);
+    font-size: 15px;
+    line-height: 1.9;
 }
 
 .content-box table {
     width: 100%;
     border-collapse: collapse;
     text-align: center;
-    font-size: 14px;
+    font-size: 15px;
     color: var(--color-text);
-}
-
-.content-box th {
-    background-color: var(--color-sky);
-    font-weight: 600;
+    background-color: var(--color-surface);
+    border-radius: 14px;
+    overflow: hidden;
 }
 
 .content-box th,
 .content-box td {
-    padding: 12px 16px;
+    padding: 15px 16px;
     border-bottom: 1px solid var(--color-border);
+}
+
+.content-box th {
+    background-color: var(--color-sky);
+    color: var(--color-primary);
+    font-weight: 600;
 }
 
 .content-box tbody tr:last-child td {
     border-bottom: none;
+}
+
+
+.recommendation-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.recommendation-card {
+    padding: 24px;
+    background-color: var(--color-surface);
+    border-radius: 16px;
+}
+
+.recommendation-card h3 {
+    margin: 0 0 12px;
+    color: var(--color-primary);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.recommendation-card p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* 공통 입력창 */
+.input-field {
+    padding: 12px 16px;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.input-field:focus {
+    border-color: var(--color-primary);
+}
+
+/* 공통 버튼 */
+.button {
+    padding: 10px 20px;
+    color: #ffffff;
+    background-color: var(--color-primary);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #245486;
+}
+
+/*보조 텍스트(작은 글씨)*/
+.small-text {
+    color: var(--color-text-muted);
+    font-size: 13px;
 }

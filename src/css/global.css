@@ -1,20 +1,57 @@
+
 :root {
     /* 기본 배경 */
-    --color-background: #faf7f0;
-    --color-surface: #fffefa;
+    --color-background: #f6faff;
+    --color-surface: #ffffff;
 
     /* 주요 색상 */
-    --color-primary: #26364b;
-    --color-accent: #e87962;
-    --color-sky: #dcebf5;
+    --color-primary: #173b67;
+    --color-accent: #f36f56;
+    --color-sky: #e4f1fc;
 
     /* 보조 색상 */
-    --color-text: #26364b;
-    --color-text-muted: #89919a;
-    --color-border: #e8e2d8;
+    --color-text: #263b56;
+    --color-text-muted: #7890ae;
+    --color-border: #dce7f2;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 body {
-    margin: 20px;
+    margin: 0;
+    padding: 30px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.5;
 }
 
+.page-layout {
+    width: 100%;
+    max-width: 1400px;
+    min-height: calc(100vh - 60px);
+    margin: 0 auto;
+    background-color: var(--color-surface);
+    border-left: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.form-label {
+    width: 60px;
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+}
