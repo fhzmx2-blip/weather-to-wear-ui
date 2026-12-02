@@ -71,6 +71,7 @@ function WeatherOnly() {
 
                 <select
                         id="region"
+                        className="select-field"
                         value={selectedRegion}
                         onChange={(e) => handleRegionChange(e.target.value)}
                 >
@@ -177,7 +178,7 @@ function WeatherOnly() {
 
                     <section className="content-box">
                         <h3 className="section-title">시간별 날씨</h3>
-                        <table className="weather-table">
+                        <table className="common-table">
                             <thead>
                                 <tr>
                                     <th>시간</th>

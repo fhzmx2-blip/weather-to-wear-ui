@@ -24,6 +24,7 @@ export interface LoginRequest {
 // 로그인 응답 데이터
 export interface LoginResponse {
     accessToken: string
+    member_id: string
     nickname: string
     region_code: string
 }

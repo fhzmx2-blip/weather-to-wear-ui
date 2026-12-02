@@ -11,6 +11,7 @@ function LoginPage() {
 
     const loginToStore = useAuthStore((state) => state.login)
 
+
     const handleLogin = async () => {
         try {
             const response = await login({
@@ -20,8 +21,35 @@ function LoginPage() {
 
             loginToStore(
                 response.accessToken,
+                response.member_id,
                 response.nickname,
                 response.region_code
+            )
+
+            console.log(
+                '로그인 응답 accessToken 존재:',
+                !!response.accessToken
+            )
+            console.log(
+                '로그인 응답 accessToken 길이:',
+                response.accessToken?.length
+            )
+            console.log(
+                '로그인 응답 member_id:',
+                response.member_id
+            )
+
+            console.log(
+                'Zustand accessToken 존재:',
+                !!useAuthStore.getState().accessToken
+            )
+            console.log(
+                'Zustand accessToken 길이:',
+                useAuthStore.getState().accessToken?.length
+            )
+            console.log(
+                'Zustand memberId:',
+                useAuthStore.getState().memberId
             )
 
             navigate('/')
@@ -30,6 +58,7 @@ function LoginPage() {
             console.error(error)
         }
     }
+
 
     return (
 
@@ -95,5 +124,7 @@ function LoginPage() {
         </form>
     )
 }
+
+
 
 export default LoginPage

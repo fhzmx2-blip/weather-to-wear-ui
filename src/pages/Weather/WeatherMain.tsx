@@ -81,6 +81,7 @@ function WeatherMain() {
 
                     <select
                         id="region"
+                        className="select-field"
                         value={selectedRegion}
                         onChange={(e) => handleRegionChange(e.target.value)}
                     >
@@ -92,7 +93,7 @@ function WeatherMain() {
                     </select>
                 </div>
 
-                <table className="weather-table">
+                <table className="common-table">
                     <thead>
                     <tr>
                         <th>시간</th>
@@ -133,6 +134,21 @@ function WeatherMain() {
                     ))}
                     </tbody>
                 </table>
+
+                <p className="small-text" style={{ textAlign: 'right' }}>
+                    Weather data by{' '}
+                    <a href="https://open-meteo.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Open-Meteo
+                    </a>
+                    {' '}·{' '}
+                    <a href="https://creativecommons.org/licenses/by/4.0/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        CC BY 4.0
+                    </a>
+                </p>
 
                 <div style={{ textAlign: 'right', marginTop: '10px' }}>
                     <NavLink to="/weather/weather" className="text-link">
