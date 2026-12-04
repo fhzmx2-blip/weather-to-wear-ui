@@ -53,120 +53,163 @@ function BoardListPage() {
     }
 
     return (
-        <div className="content-box">
-            <h2 className="section-title">게시판</h2>
+        <div className="main-content">
+            <div className="content-box">
+                <h2 className="section-title">게시판</h2>
 
-            <form
-                className="form-row board-search"
-                onSubmit={(e) => {
-                    e.preventDefault()
-                    handleSearch()
-                }}
-            >
-                <select
-                    className="select-field"
-                    value={searchType}
-                    onChange={(e) => setSearchType(e.target.value)}
+                <form
+                    className="form-row board-search"
+                    onSubmit={(e) => {
+                        e.preventDefault()
+                        handleSearch()
+                    }}
                 >
-                    <option value="all">전체</option>
-                    <option value="title">제목</option>
-                    <option value="content">내용</option>
-                    <option value="writer">작성자</option>
-                </select>
-
-                <input
-                    className="input-field"
-                    type="text"
-                    value={keyword}
-                    onChange={(e) => setKeyword(e.target.value)}
-                    placeholder="검색어를 입력하세요."
-                />
-
-                <button className="button" type="submit">
-                    검색
-                </button>
-            </form>
-
-            <table className="common-table">
-                <thead>
-                <tr>
-                    <th>번호</th>
-                    <th>제목</th>
-                    <th>작성자</th>
-                    <th>작성일</th>
-                </tr>
-                </thead>
-                <tbody>
-                {boardList.length > 0 ? (
-                    boardList.map((board) => (
-                        <tr
-                            key={board.board_id}
-                            onClick={() => navigate(`/board/${board.board_id}`)}
-                            style={{ cursor: 'pointer' }}
-                        >
-                            <td>{board.board_number}</td>
-                            <td>{board.title}</td>
-                            <td>{board.nickname}</td>
-                            <td>
-                                {new Date(board.created_at).toLocaleDateString() === new Date().toLocaleDateString()
-                                    ? new Date(board.created_at).toLocaleTimeString('ko-KR', {
-                                        hour: '2-digit',
-                                        minute: '2-digit',
-                                        hour12: false,
-                                    })
-                                    : new Date(board.created_at).toLocaleDateString('ko-KR', {
-                                        year: 'numeric',
-                                        month: '2-digit',
-                                        day: '2-digit',
-                                    })
-                                }
-                            </td>
-                        </tr>
-                    ))
-                ) : (
-                    <tr>
-                        <td colSpan={4}>게시글이 없습니다.</td>
-                    </tr>
-                )}
-                </tbody>
-            </table>
-
-            <div>
-                <button
-                    onClick={() => handlePageChange(startPage - 1)}
-                    disabled={startPage === 1}
-                >
-                    이전
-                </button>
-
-                {Array.from(
-                    { length: endPage - startPage + 1 },
-                    (_, index) => startPage + index
-                ).map((page) => (
-                    <button
-                        key={page}
-                        onClick={() => handlePageChange(page)}
-                        disabled={currentPage === page}
+                    <select
+                        className="select-field"
+                        value={searchType}
+                        onChange={(e) => setSearchType(e.target.value)}
                     >
-                        {page}
+                        <option value="all">전체</option>
+                        <option value="title">제목</option>
+                        <option value="content">내용</option>
+                        <option value="writer">작성자</option>
+                    </select>
+
+                    <input
+                        className="input-field"
+                        type="text"
+                        value={keyword}
+                        onChange={(e) => setKeyword(e.target.value)}
+                        placeholder="검색어를 입력하세요."
+                    />
+
+                    <button className="button" type="submit">
+                        검색
                     </button>
-                ))}
+                </form>
 
-                <button
-                    onClick={() => handlePageChange(endPage + 1)}
-                    disabled={endPage === totalPage}
-                >
-                    다음
-                </button>
-            </div>
+                <table className="common-table board-table">
+                    <colgroup>
+                        <col style={{ width: '8%' }} />
+                        <col style={{ width: '52%' }} />
+                        <col style={{ width: '14%' }} />
+                        <col style={{ width: '18%' }} />
+                        <col style={{ width: '8%' }} />
+                    </colgroup>
 
-            {isLoggedIn && (
-                <div>
-                    <button onClick={() => navigate('/board/write')}>
-                        글쓰기
+                    <thead>
+                    <tr>
+                        <th>번호</th>
+                        <th>제목</th>
+                        <th>작성자</th>
+                        <th>작성일</th>
+                        <th>조회</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    {boardList.length > 0 ? (
+                        boardList.map((board) => (
+                            <tr
+                                key={board.board_id}
+                                onClick={() =>
+                                    navigate(`/board/${board.board_id}`)
+                                }
+                                style={{ cursor: 'pointer' }}
+                            >
+                                <td>{board.board_number}</td>
+
+                                <td style={{ textAlign: 'left' }}>
+                                    {board.title}
+                                </td>
+
+                                <td>
+                                        <span className="small-text">
+                                            {board.nickname}
+                                        </span>
+                                </td>
+
+                                <td>
+                                        <span className="small-text">
+                                            {new Date(board.created_at).toLocaleDateString() ===
+                                            new Date().toLocaleDateString()
+                                                ? new Date(board.created_at).toLocaleTimeString(
+                                                    'ko-KR',
+                                                    {
+                                                        hour: '2-digit',
+                                                        minute: '2-digit',
+                                                        hour12: false,
+                                                    }
+                                                )
+                                                : new Date(board.created_at).toLocaleDateString(
+                                                    'ko-KR',
+                                                    {
+                                                        year: 'numeric',
+                                                        month: '2-digit',
+                                                        day: '2-digit',
+                                                    }
+                                                )}
+                                        </span>
+                                </td>
+
+                                <td>{board.view_count}</td>
+                            </tr>
+                        ))
+                    ) : (
+                        <tr>
+                            <td colSpan={5}>게시글이 없습니다.</td>
+                        </tr>
+                    )}
+                    </tbody>
+                </table>
+
+                <br />
+
+                {isLoggedIn && (
+                    <div style={{ textAlign: 'right' }}>
+                        <button
+                            className="button"
+                            onClick={() => navigate('/board/write')}
+                        >
+                            글쓰기
+                        </button>
+                    </div>
+                )}
+
+                <div className="pagination">
+                    <button
+                        className="pagination-button"
+                        onClick={() => handlePageChange(startPage - 1)}
+                        disabled={startPage === 1}
+                    >
+                        이전
+                    </button>
+
+                    {Array.from(
+                        { length: endPage - startPage + 1 },
+                        (_, index) => startPage + index
+                    ).map((page) => (
+                        <button
+                            key={page}
+                            className={`pagination-button ${
+                                currentPage === page ? 'active' : ''
+                            }`}
+                            onClick={() => handlePageChange(page)}
+                            disabled={currentPage === page}
+                        >
+                            {page}
+                        </button>
+                    ))}
+
+                    <button
+                        className="pagination-button"
+                        onClick={() => handlePageChange(endPage + 1)}
+                        disabled={endPage === totalPage}
+                    >
+                        다음
                     </button>
                 </div>
-            )}
+            </div>
         </div>
     )
 }

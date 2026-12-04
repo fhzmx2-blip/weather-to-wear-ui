@@ -38,49 +38,56 @@ function BoardWritePage() {
     }
 
     return (
-        <div className="content-box">
-            <h2 className="section-title">게시글 작성</h2>
+        <div className="main-content">
+            <div className="content-box">
+                <h2 className="section-title">게시글 작성</h2>
 
-            <form onSubmit={handleSubmit}>
-                <div>
-                    <input
-                        type="text"
-                        value={title}
-                        onChange={(e) => setTitle(e.target.value)}
-                        placeholder="제목을 입력하세요."
-                    />
-                </div>
+                <form onSubmit={handleSubmit}>
+                    <div className="board-form">
+                        <input
+                            type="text"
+                            className="input-field"
+                            value={title}
+                            onChange={(e) => setTitle(e.target.value)}
+                            placeholder="제목을 입력하세요."
+                        />
 
-                <div>
-                    <textarea
-                        value={content}
-                        onChange={(e) => setContent(e.target.value)}
-                        placeholder="내용을 입력하세요."
-                        rows={10}
-                    />
-                </div>
+                        <textarea
+                            className="input-field board-content-input"
+                            value={content}
+                            onChange={(e) => setContent(e.target.value)}
+                            placeholder="내용을 입력하세요."
+                            rows={10}
+                        />
 
-                <div>
-                    <input
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) =>
-                            setFile(e.target.files?.[0])
-                        }
-                    />
-                </div>
-                <p className="small-text">8MB 이하의 이미지 파일만 등록해주세요</p>
+                        <div>
+                            <input
+                                type="file"
+                                accept="image/*"
+                                onChange={(e) =>
+                                    setFile(e.target.files?.[0])
+                                }
+                            />
+                            <p className="small-text">
+                                8MB 이하의 이미지 파일만 등록해주세요.
+                            </p>
+                        </div>
 
-                <div>
-                    <button type="submit">등록</button>
-                    <button
-                        type="button"
-                        onClick={() => navigate('/board')}
-                    >
-                        취소
-                    </button>
-                </div>
-            </form>
+                        <div className="board-form-actions">
+                            <button type="submit" className="button">
+                                등록
+                            </button>
+                            <button
+                                type="button"
+                                className="button"
+                                onClick={() => navigate('/board')}
+                            >
+                                취소
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
         </div>
     )
 }

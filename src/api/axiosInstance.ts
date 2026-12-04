@@ -35,5 +35,20 @@ api.interceptors.request.use((config) => {
     return config
 })
 
+// 응답 인터셉터
+api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        const status = error.response?.status
+        const accessToken = useAuthStore.getState().accessToken
+
+        if (status === 401 && accessToken) {
+            useAuthStore.getState().logout()
+        }
+
+        return Promise.reject(error)
+    }
+)
+
 
 export default api

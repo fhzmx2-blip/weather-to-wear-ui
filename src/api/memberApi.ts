@@ -29,6 +29,24 @@ export interface LoginResponse {
     region_code: string
 }
 
+// 회원정보 조회 응답 데이터
+export interface MyInfo {
+    member_id: string
+    nickname: string
+    gender: string
+    region_code: string
+    created_at: string
+}
+
+// 회원정보 수정 요청 데이터
+export interface UpdateMyInfoRequest {
+    nickname: string
+    gender: string
+    region_code: string
+    currentPassword?: string
+    newPassword?: string
+}
+
 // 회원가입
 export const signup = async (
     data: SignupRequest
@@ -37,7 +55,6 @@ export const signup = async (
         '/api/auth/signup',
         data
     )
-
     return response.data
 }
 
@@ -49,8 +66,20 @@ export const login = async (
         '/api/auth/login',
         data
     )
-
     return response.data
+}
+
+// 내 회원정보 조회
+export const getMyInfo = async (): Promise<MyInfo> => {
+    const response = await api.get<MyInfo>('/api/auth/me')
+    return response.data
+}
+
+// 내 회원정보 수정
+export const updateMyInfo = async (
+    data: UpdateMyInfoRequest
+): Promise<void> => {
+    await api.put('/api/auth/me', data)
 }
 
 // 회원 탈퇴

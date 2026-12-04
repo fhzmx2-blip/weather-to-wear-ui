@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+
+import { useEffect, useState, useRef } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import {
     getBoardDetail,
@@ -13,6 +14,7 @@ import useAuthStore from '../../stores/authStore'
 
 function BoardDetailPage() {
     const { id } = useParams()
+    const viewedBoardId = useRef<number | null>(null)
     const navigate = useNavigate()
 
     const memberId = useAuthStore((state) => state.memberId)
@@ -35,7 +37,9 @@ function BoardDetailPage() {
     useEffect(() => {
         const fetchBoardDetail = async () => {
             try {
-                if (!id) return
+                if (!id || viewedBoardId.current === boardId) return
+
+                viewedBoardId.current = boardId
 
                 const data = await getBoardDetail(boardId)
                 setBoard(data)
@@ -149,151 +153,221 @@ function BoardDetailPage() {
     }
 
     return (
-        <div className="content-box">
-            <h2 className="section-title">게시글 상세</h2>
+        <div className="main-content">
+            <div className="content-box">
+                <h2 className="section-title">게시글 상세</h2>
 
-            {/* 게시글 영역 */}
-            {boardError ? (
-                <p>게시글을 불러오지 못했습니다.</p>
-            ) : !board ? (
-                <p>게시글을 불러오는 중입니다.</p>
-            ) : (
-                <>
-                    <div>
-                        <h3>{board.title}</h3>
-                        <p>작성자: {board.nickname}</p>
-                        <p>
-                            작성일: {new Date(board.created_at).toLocaleString()}
-                        </p>
+                {/* 게시글 영역 */}
+                {boardError ? (
+                    <p>게시글을 불러오지 못했습니다.</p>
+                ) : !board ? (
+                    <p>게시글을 불러오는 중입니다.</p>
+                ) : (
+                    <div className="board-detail">
 
-                        {board.image_url && (
-                            <div>
-                                <img
-                                    src={board.image_url}
-                                    alt="게시글 첨부 이미지"
-                                    style={{ maxWidth: '100%' }}
-                                />
+                        {/* 제목 및 게시글 정보 */}
+                        <div className="board-detail-header">
+                            <div className="board-detail-heading">
+                                <h3 className="board-detail-title">
+                                    {board.title}
+                                </h3>
+
+                                <div className="board-detail-meta">
+                                    <span>{board.nickname}</span>
+                                    <span>
+                                        {new Date(board.created_at).toLocaleString()}
+                                    </span>
+                                </div>
                             </div>
-                        )}
 
-                        <div>{board.content}</div>
-                    </div>
+                            <div className="board-detail-stats">
+                                <span>조회 {board.view_count}</span>
+                            </div>
+                        </div>
 
-                    <div>
-                        <button onClick={() => navigate('/board')}>
-                            목록
-                        </button>
+                        {/* 게시글 본문 */}
+                        <div className="board-detail-body">
+                            {board.image_url && (
+                                <div className="board-detail-image">
+                                    <img
+                                        src={board.image_url}
+                                        alt="게시글 첨부 이미지"
+                                    />
+                                </div>
+                            )}
 
-                        {isLoggedIn && memberId === board.member_id && (
-                            <>
-                                <button
-                                    onClick={() =>
-                                        navigate(`/board/edit/${board.board_id}`)
-                                    }
-                                >
-                                    수정
-                                </button>
+                            <div className="board-detail-content">
+                                {board.content}
+                            </div>
+                        </div>
 
-                                <button
-                                    onClick={() =>
-                                        handleDeleteBoard(board.board_id)
-                                    }
-                                >
-                                    삭제
-                                </button>
-                            </>
-                        )}
-                    </div>
-                </>
-            )}
+                        {/* 게시글 버튼 */}
+                        <div className="board-detail-actions">
+                            <button
+                                className="button"
+                                onClick={() => navigate('/board')}
+                            >
+                                목록
+                            </button>
 
-            <hr />
+                            {isLoggedIn && memberId === board.member_id && (
+                                <>
+                                    <button
+                                        className="button"
+                                        onClick={() =>
+                                            navigate(`/board/edit/${board.board_id}`)
+                                        }
+                                    >
+                                        수정
+                                    </button>
 
-            {/* 댓글 영역 */}
-            <h3>댓글</h3>
-
-            {isLoggedIn ? (
-                <div>
-                    <textarea
-                        value={commentContent}
-                        onChange={(e) => setCommentContent(e.target.value)}
-                        placeholder="댓글을 입력하세요."
-                    />
-                    <button onClick={handleWriteComment}>
-                        댓글 작성
-                    </button>
-                </div>
-            ) : (
-                <p>댓글을 작성하려면 로그인이 필요합니다.</p>
-            )}
-
-            {/* 댓글 목록 */}
-            <div>
-                {commentError ? (
-                    <p>댓글을 불러오지 못했습니다.</p>
-                ) : commentList.length > 0 ? (
-                    commentList.map((comment) => (
-                        <div key={comment.comment_id}>
-                            <p>{comment.nickname}</p>
-                            <p>{comment.content}</p>
-                            <p>
-                                {new Date(comment.created_at).toLocaleString()}
-                            </p>
-
-                            {isLoggedIn && memberId === comment.member_id && (
-                                <button
-                                    onClick={() =>
-                                        handleDeleteComment(comment.comment_id)
-                                    }
-                                >
-                                    삭제
-                                </button>
+                                    <button
+                                        className="button"
+                                        onClick={() =>
+                                            handleDeleteBoard(board.board_id)
+                                        }
+                                    >
+                                        삭제
+                                    </button>
+                                </>
                             )}
                         </div>
-                    ))
-                ) : (
-                    <p>등록된 댓글이 없습니다.</p>
+                    </div>
                 )}
-            </div>
 
-            {/* 댓글 페이지네이션 */}
-            {!commentError && (
-                <div>
-                    <button
-                        onClick={() =>
-                            setCommentPage(commentStartPage - 1)
-                        }
-                        disabled={commentStartPage === 1}
-                    >
-                        이전
-                    </button>
+                <hr />
 
-                    {Array.from(
-                        {
-                            length:
-                                commentEndPage - commentStartPage + 1,
-                        },
-                        (_, index) => commentStartPage + index
-                    ).map((page) => (
-                        <button
-                            key={page}
-                            onClick={() => setCommentPage(page)}
-                            disabled={commentPage === page}
-                        >
-                            {page}
-                        </button>
-                    ))}
+                {/* 댓글 영역 */}
+                <div className="comment-section">
+                    <h3 className="comment-title">댓글</h3>
 
-                    <button
-                        onClick={() =>
-                            setCommentPage(commentEndPage + 1)
-                        }
-                        disabled={commentEndPage === commentTotalPage}
-                    >
-                        다음
-                    </button>
+                    {/* 댓글 작성 */}
+                    {isLoggedIn ? (
+                        <div className="box comment-form">
+                            <textarea
+                                className="input-field"
+                                value={commentContent}
+                                onChange={(e) =>
+                                    setCommentContent(e.target.value)
+                                }
+                                onKeyDown={(e) => {
+                                    if (
+                                        e.key === 'Enter' &&
+                                        !e.nativeEvent.isComposing
+                                    ) {
+                                        e.preventDefault()
+                                        handleWriteComment()
+                                    }
+                                }}
+                                placeholder="댓글을 입력하세요."
+                            />
+
+                            <div>
+                                <span className="small-text">
+                                    Enter 등록
+                                </span>
+
+                                <button
+                                    className="button"
+                                    onClick={handleWriteComment}
+                                >
+                                    댓글 작성
+                                </button>
+                            </div>
+                        </div>
+                    ) : (
+                        <p>댓글을 작성하려면 로그인이 필요합니다.</p>
+                    )}
+
+                    {/* 댓글 목록 */}
+                    <div className="comment-list">
+                        {commentError ? (
+                            <p>댓글을 불러오지 못했습니다.</p>
+                        ) : commentList.length > 0 ? (
+                            commentList.map((comment) => (
+                                <div
+                                    className="comment-item"
+                                    key={comment.comment_id}
+                                >
+                                    <span className="small-text">
+                                        {comment.nickname}
+                                    </span>
+
+                                    <p style={{textAlign: "left"}}>{comment.content}</p>
+
+                                    <div>
+                                        <span className="small-text">
+                                            {new Date(
+                                                comment.created_at
+                                            ).toLocaleString()}
+                                        </span>
+
+                                        {isLoggedIn &&
+                                            memberId === comment.member_id && (
+                                                <button
+                                                    className="text-link"
+                                                    onClick={() =>
+                                                        handleDeleteComment(
+                                                            comment.comment_id
+                                                        )
+                                                    }
+                                                >
+                                                    삭제
+                                                </button>
+                                            )}
+                                    </div>
+                                </div>
+                            ))
+                        ) : (
+                            <p>등록된 댓글이 없습니다.</p>
+                        )}
+                    </div>
+
+                    {/* 댓글 페이지네이션 */}
+                    {!commentError && (
+                        <div className="pagination">
+                            <button
+                                className="pagination-button"
+                                onClick={() =>
+                                    setCommentPage(commentStartPage - 1)
+                                }
+                                disabled={commentStartPage === 1}
+                            >
+                                이전
+                            </button>
+
+                            {Array.from(
+                                {
+                                    length:
+                                        commentEndPage - commentStartPage + 1,
+                                },
+                                (_, index) => commentStartPage + index
+                            ).map((page) => (
+                                <button
+                                    key={page}
+                                    className={`pagination-button ${
+                                        commentPage === page ? 'active' : ''
+                                    }`}
+                                    onClick={() => setCommentPage(page)}
+                                    disabled={commentPage === page}
+                                >
+                                    {page}
+                                </button>
+                            ))}
+
+                            <button
+                                className="pagination-button"
+                                onClick={() =>
+                                    setCommentPage(commentEndPage + 1)
+                                }
+                                disabled={commentEndPage === commentTotalPage}
+                            >
+                                다음
+                            </button>
+                        </div>
+                    )}
                 </div>
-            )}
+            </div>
         </div>
     )
 }

@@ -15,6 +15,8 @@ import BoardWritePage from './pages/board/BoardWritePage'
 import BoardEditPage from './pages/board/BoardEditPage'
 
 import MyPage from './pages/mypage/MyPage'
+import MyAccountPage from './pages/mypage/MyAccountPage'
+import MyClosetPage from './pages/mypage/MyClosetPage'
 import MyPostPage from './pages/mypage/MyPostPage'
 import MyCommentPage from './pages/mypage/MyCommentPage'
 
@@ -38,6 +40,8 @@ function App() {
                     <Route path="/board/edit/:id" element={<BoardEditPage />} />
 
                     <Route path="/mypage" element={<MyPage />} />
+                    <Route path="/mypage/account" element={<MyAccountPage />} />
+                    <Route path="/mypage/closet" element={<MyClosetPage />} />
                     <Route path="/mypage/posts" element={<MyPostPage />} />
                     <Route path="/mypage/comments" element={<MyCommentPage />} />
                 </Route>

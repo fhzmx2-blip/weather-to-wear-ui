@@ -7,6 +7,7 @@ export interface BoardData {
     nickname: string
     title: string
     content: string
+    view_count: number
     image_url: string | null
     image_public_id: string | null
     image_size: number | null
@@ -28,6 +29,18 @@ export const getBoardList = async (
     page: number = 1
 ): Promise<BoardListResponse> => {
     const response = await api.get<BoardListResponse>('/api/board', {
+        params: { searchType, keyword, page },
+    })
+
+    return response.data
+}
+
+export const getMyBoardList = async (
+    searchType: string = 'all',
+    keyword: string = '',
+    page: number = 1
+): Promise<BoardListResponse> => {
+    const response = await api.get<BoardListResponse>('/api/board/my/posts', {
         params: { searchType, keyword, page },
     })
 
@@ -136,6 +149,19 @@ export const getCommentList = async (
         `/api/board/${boardId}/comments`,
         {
             params: { page: commentPage },
+        }
+    )
+
+    return response.data
+}
+
+export const getMyCommentList = async (
+    page: number = 1
+): Promise<CommentListResponse> => {
+    const response = await api.get<CommentListResponse>(
+        '/api/board/my/comments',
+        {
+            params: { page },
         }
     )
 
