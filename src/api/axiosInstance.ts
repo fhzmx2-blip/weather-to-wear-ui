@@ -18,6 +18,7 @@ api.interceptors.request.use((config) => {
         method === 'get' &&
         (
             url === '/api/weather' ||
+            url === '/api/recommend/weather' ||
             url === '/api/board' ||
             /^\/api\/board\/\d+$/.test(url) ||
             /^\/api\/board\/\d+\/comments$/.test(url)

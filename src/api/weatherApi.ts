@@ -24,3 +24,18 @@ export const getWeather = async (
 
     return response.data
 }
+
+
+
+export const getTodayRecommendation = async (
+    regionCode: string
+): Promise<string> => {
+    const response = await api.get<string>('/api/recommend/weather', {
+        params: {
+            regionCode,
+        },
+    })
+
+    return response.data
+}
+
