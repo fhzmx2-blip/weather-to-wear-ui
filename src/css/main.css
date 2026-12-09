@@ -513,3 +513,44 @@
 .mypage-content {
     min-width: 0;
 }
+
+.closet-register-layout {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) 30px max-content minmax(0, 1fr);
+    grid-template-areas:
+        "category-label category-input . name-label name-input"
+        "description-label description-input description-input description-input description-input";
+    column-gap: 8px;
+    row-gap: 12px;
+    align-items: center;
+}
+
+.closet-register-layout > label:nth-child(1) {
+    grid-area: category-label;
+}
+
+.closet-register-layout > select {
+    grid-area: category-input;
+}
+
+.closet-register-layout > label:nth-child(3) {
+    grid-area: name-label;
+}
+
+.closet-register-layout > input {
+    grid-area: name-input;
+}
+
+.closet-register-layout > label:nth-child(5) {
+    grid-area: description-label;
+}
+
+.closet-register-layout > textarea {
+    grid-area: description-input;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    resize: none;
+    font-family: inherit;
+    font-size: 15px;
+}

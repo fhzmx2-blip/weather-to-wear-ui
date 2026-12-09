@@ -1,9 +1,6 @@
 import { NavLink } from 'react-router-dom'
-import { getWeather, type WeatherData } from '../../api/weatherApi'
-import {
-    getWeatherDescription,
-    getWeatherEmoji,
-} from '../../layout/WeatherIcon'
+import { getWeather, getTodayRecommendation, type WeatherData } from '../../api/weatherApi'
+import { getWeatherDescription, getWeatherEmoji } from '../../layout/WeatherIcon'
 import { useEffect, useState } from 'react'
 import useAuthStore from '../../stores/authStore'
 
@@ -42,6 +39,25 @@ function WeatherMain() {
         setSelectedRegion(code)
     }
 
+    const [recommendation, setRecommendation] = useState('')
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState('')
+
+    const handleRecommendation = async () => {
+        setLoading(true)
+        setError('')
+        setRecommendation('')
+
+        try {
+            const result = await getTodayRecommendation(selectedRegion)
+            setRecommendation(result)
+        } catch {
+            setError('의상 추천을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.')
+        } finally {
+            setLoading(false)
+        }
+    }
+
     useEffect(() => {
         const fetchWeather = async () => {
             try {
@@ -71,6 +87,78 @@ function WeatherMain() {
                     날씨에 딱 맞는 옷차림을 추천해 드려요.
                 </p>
             </section>
+
+
+            {/* 오늘의 의상 추천 */}
+            <section className="content-box">
+                <h2 className="section-title">오늘의 의상 추천</h2>
+
+                <p>
+                    오늘의 날씨를 기반으로 하여 의상을 추천합니다.
+                </p>
+
+                <div className="box">
+                    <div>
+                        <label htmlFor="recommendRegion">지역 선택</label>
+                        <br />
+                        <select
+                            id="recommendRegion"
+                            className="select-field"
+                            value={selectedRegion}
+                            onChange={(e) => setSelectedRegion(e.target.value)}
+                        >
+                            {regions.map(region => (
+                                <option key={region.code} value={region.code}>
+                                    {region.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div style={{ marginTop: '20px' }}>
+                        <button
+                            type="button"
+                            className="button"
+                            onClick={handleRecommendation}
+                            disabled={loading}
+                        >
+                            {loading ? '추천 생성 중...' : '의상 추천받기'}
+                        </button>
+                    </div>
+                </div>
+
+                {loading && (
+                    <div className="box box-primary">
+                        <p>날씨를 분석하고 의상을 추천하고 있습니다.</p>
+                    </div>
+                )}
+
+                {error && (
+                    <div className="box">
+                        <p>{error}</p>
+                    </div>
+                )}
+
+                {recommendation && (
+                    <div className="box box-primary">
+                        <h3 className="box-title">오늘의 추천</h3>
+                        <p style={{ whiteSpace: 'pre-line' }}>
+                            {recommendation}
+                        </p>
+                    </div>
+                )}
+                <br/>
+                <p>
+                    회원가입을 하시면 오늘의 의상 페이지에서 더 상세한 의상 추천을 받으실 수 있습니다.
+                </p>
+
+                <div style={{ textAlign: 'right', marginTop: '10px' }}>
+                    <NavLink to="/weather/result" className="text-link">
+                        오늘의 의상 상세 페이지로 이동 &gt;&gt;
+                    </NavLink>
+                </div>
+            </section>
+
 
             {/* 시간별 날씨 */}
             <section className="content-box">
@@ -154,51 +242,6 @@ function WeatherMain() {
                     <NavLink to="/weather/weather" className="text-link">
                         날씨 상세 페이지로 이동 &gt;&gt;
                     </NavLink>
-                </div>
-
-            </section>
-
-            {/* 오늘의 날씨 안내 */}
-            <section className="content-box">
-                <h2 className="section-title">오늘의 날씨 안내</h2>
-
-                <p>
-                    오늘은 대체로 맑고 따뜻한 날씨가 예상됩니다.
-                    오후에는 구름이 조금 늘어날 수 있으니
-                    외출하실 때 참고해 주세요.
-                </p>
-            </section>
-
-            {/* 옷차림 추천 */}
-            <section className="content-box">
-                <h2 className="section-title">이런 분께 추천해요!</h2>
-
-                <div className="recommendation-list">
-
-                    <article className="recommendation-card">
-                        <h3>얇은 옷을 준비하세요</h3>
-                        <p>
-                            오늘은 기온이 오르니
-                            가벼운 옷차림이 좋아요.
-                        </p>
-                    </article>
-
-                    <article className="recommendation-card">
-                        <h3>가벼운 겉옷을 챙기세요</h3>
-                        <p>
-                            아침저녁으로는 쌀쌀하니
-                            얇은 겉옷이 유용해요.
-                        </p>
-                    </article>
-
-                    <article className="recommendation-card">
-                        <h3>우산을 준비하세요</h3>
-                        <p>
-                            오후에 비가 올 수 있으니
-                            우산을 챙기세요.
-                        </p>
-                    </article>
-
                 </div>
             </section>
 

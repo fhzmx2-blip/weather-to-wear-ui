@@ -39,3 +39,17 @@ export const getTodayRecommendation = async (
     return response.data
 }
 
+export const getClosetRecommendation = async (
+    regionCode: string,
+    userPrompt?: string
+): Promise<string> => {
+    const response = await api.get<string>('/api/recommend/closet', {
+        params: {
+            regionCode,
+            userPrompt,
+        },
+    })
+
+    return response.data
+}
+

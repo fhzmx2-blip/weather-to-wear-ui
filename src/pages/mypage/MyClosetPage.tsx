@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import {
-    getMyClothing,
+    getMyClothingPage,
     insertClothing,
     deleteClothing,
     type ClothingData,
@@ -16,14 +16,31 @@ function MyClosetPage() {
     const [description, setDescription] = useState('')
 
     const [sort, setSort] = useState('date')
+    const [page, setPage] = useState(1)
+
+    const [currentPage, setCurrentPage] = useState(1)
+    const [totalPage, setTotalPage] = useState(0)
+    const [startPage, setStartPage] = useState(1)
+    const [endPage, setEndPage] = useState(0)
 
     const [loading, setLoading] = useState(false)
 
     // 의류 목록 조회
     const fetchClothingList = async () => {
         try {
-            const data = await getMyClothing(sort)
-            setClothingList(data)
+            const data = await getMyClothingPage(page, sort)
+
+            setClothingList(data.list)
+            setCurrentPage(data.currentPage)
+            setTotalPage(data.totalPage)
+            setStartPage(data.startPage)
+            setEndPage(data.endPage)
+
+            // 삭제 등으로 현재 페이지가 변경된 경우 반영
+            if (page !== data.currentPage) {
+                setPage(data.currentPage)
+            }
+
         } catch (error) {
             console.error('옷장 목록을 불러오지 못했습니다.', error)
             alert('옷장 목록을 불러오지 못했습니다.')
@@ -32,7 +49,7 @@ function MyClosetPage() {
 
     useEffect(() => {
         fetchClothingList()
-    }, [sort])
+    }, [sort, page])
 
     // 의류 등록
     const handleInsertClothing = async (e: React.FormEvent) => {
@@ -51,8 +68,6 @@ function MyClosetPage() {
                 clothing_name: clothingName.trim(),
                 description: description.trim(),
             })
-
-            alert('의류가 등록되었습니다.')
 
             setClothingName('')
             setDescription('')
@@ -101,16 +116,16 @@ function MyClosetPage() {
     return (
         <div className="main-content">
             <div className="content-box">
-
                 <h2 className="section-title">내 옷장</h2>
 
-                {/* 의류 등록 */}
                 <form onSubmit={handleInsertClothing}>
-
-                    <div>
-                        <label>카테고리</label>
-
+                    <div className="closet-register-layout">
+                        <label className="form-label" htmlFor="categoryCode">
+                            카테고리
+                        </label>
                         <select
+                            id="categoryCode"
+                            className="select-field"
                             value={categoryCode}
                             onChange={(e) => setCategoryCode(e.target.value)}
                         >
@@ -119,45 +134,61 @@ function MyClosetPage() {
                             <option value="03">외투</option>
                             <option value="04">그 외</option>
                         </select>
-                    </div>
 
-                    <div>
-                        <label>의류 이름</label>
-
+                        <label className="form-label" htmlFor="clothingName">
+                            의류명
+                        </label>
                         <input
+                            id="clothingName"
                             type="text"
+                            className="input-field"
                             value={clothingName}
                             onChange={(e) => setClothingName(e.target.value)}
                             placeholder="예: 흰색 셔츠"
                             maxLength={100}
                         />
-                    </div>
 
-                    <div>
-                        <label>설명</label>
-
+                        <label className="form-label" htmlFor="description">
+                            의류 상세
+                        </label>
                         <textarea
+                            id="description"
+                            className="input-field"
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter') {
+                                    e.preventDefault()
+                                    e.currentTarget.form?.requestSubmit()
+                                }
+                            }}
                             placeholder="색상, 소재, 핏, 두께, 스타일 등을 입력하세요."
                         />
                     </div>
 
-                    <button type="submit" disabled={loading}>
-                        {loading ? '등록 중...' : '의류 등록'}
-                    </button>
+                    <br />
 
+                    <div>
+                        <button type="submit" className="button" disabled={loading}>
+                            {loading ? '등록 중...' : '의류 등록'}
+                        </button>
+                    </div>
                 </form>
+
+                <br />
 
                 <hr />
 
-                {/* 정렬 */}
-                <div>
+                <div style={{ marginBottom: '5px', textAlign: 'right' }}>
                     <label>정렬</label>
 
                     <select
+                        className="select-field"
                         value={sort}
-                        onChange={(e) => setSort(e.target.value)}
+                        onChange={(e) => {
+                            setSort(e.target.value)
+                            setPage(1)
+                        }}
                     >
                         <option value="date">등록 날짜순</option>
                         <option value="category">대분류순</option>
@@ -165,15 +196,14 @@ function MyClosetPage() {
                     </select>
                 </div>
 
-                {/* 의류 목록 */}
                 <table>
                     <thead>
                     <tr>
-                        <th>카테고리</th>
-                        <th>의류 이름</th>
+                        <th style={{ width: '10%' }}>종류</th>
+                        <th>의류명</th>
                         <th>설명</th>
-                        <th>등록 날짜</th>
-                        <th>삭제</th>
+                        <th>등록일</th>
+                        <th style={{ width: '10%' }}>삭제</th>
                     </tr>
                     </thead>
 
@@ -200,7 +230,7 @@ function MyClosetPage() {
                                             handleDeleteClothing(clothing.closet_id)
                                         }
                                     >
-                                        삭제
+                                        ✕
                                     </button>
                                 </td>
                             </tr>
@@ -215,6 +245,45 @@ function MyClosetPage() {
                     </tbody>
                 </table>
 
+                {/* 페이지네이션 */}
+                {totalPage > 0 && (
+                    <div className="pagination">
+                        <button
+                            type="button"
+                            className="pagination-button"
+                            disabled={startPage === 1}
+                            onClick={() => setPage(startPage - 1)}
+                        >
+                            이전
+                        </button>
+
+                        {Array.from(
+                            { length: endPage - startPage + 1 },
+                            (_, index) => startPage + index
+                        ).map((pageNum) => (
+                            <button
+                                key={pageNum}
+                                type="button"
+                                className={`pagination-button ${
+                                    currentPage === pageNum ? 'active' : ''
+                                }`}
+                                disabled={currentPage === pageNum}
+                                onClick={() => setPage(pageNum)}
+                            >
+                                {pageNum}
+                            </button>
+                        ))}
+
+                        <button
+                            type="button"
+                            className="pagination-button"
+                            disabled={endPage === totalPage}
+                            onClick={() => setPage(endPage + 1)}
+                        >
+                            다음
+                        </button>
+                    </div>
+                )}
             </div>
         </div>
     )
