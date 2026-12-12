@@ -86,18 +86,14 @@ function MyPostPage() {
 
                 <table className="common-table board-table">
                     <colgroup>
-                        <col style={{ width: '60%' }} />
-                        <col style={{ width: '16%' }} />
-                        <col style={{ width: '16%' }} />
-                        <col style={{ width: '8%' }} />
+                        <col style={{ width: '65%' }} />
+                        <col style={{ width: '35%' }} />
                     </colgroup>
 
                     <thead>
                         <tr>
                             <th>제목</th>
-                            <th>작성자</th>
                             <th>작성일</th>
-                            <th>조회</th>
                         </tr>
                     </thead>
 
@@ -111,14 +107,19 @@ function MyPostPage() {
                                     }
                                     style={{ cursor: 'pointer' }}
                                 >
-                                    <td style={{ textAlign: 'left' }}>
-                                        {board.title}
-                                    </td>
-
-                                    <td>
-                                        <span className="small-text">
-                                            {board.nickname}
-                                        </span>
+                                    <td
+                                        style={{
+                                            textAlign: 'left',
+                                            maxWidth: '0',
+                                            overflow: 'hidden',
+                                            textOverflow: 'ellipsis',
+                                            whiteSpace: 'nowrap',
+                                        }}
+                                        title={board.title}
+                                    >
+                                        {board.title.length > 20
+                                            ? `${board.title.slice(0, 20)}...`
+                                            : board.title}
                                     </td>
 
                                     <td>
@@ -144,7 +145,6 @@ function MyPostPage() {
                                         </span>
                                     </td>
 
-                                    <td>{board.view_count}</td>
                                 </tr>
                             ))
                         ) : (

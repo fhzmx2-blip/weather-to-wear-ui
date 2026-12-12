@@ -41,14 +41,12 @@ function MyCommentPage() {
                 <table className="common-table board-table">
                     <colgroup>
                         <col style={{ width: '65%' }} />
-                        <col style={{ width: '20%' }} />
-                        <col style={{ width: '15%' }} />
+                        <col style={{ width: '35%' }} />
                     </colgroup>
 
                     <thead>
                         <tr>
                             <th>댓글 내용</th>
-                            <th>작성자</th>
                             <th>작성일</th>
                         </tr>
                     </thead>
@@ -63,14 +61,19 @@ function MyCommentPage() {
                                     }
                                     style={{ cursor: 'pointer' }}
                                 >
-                                    <td style={{ textAlign: 'left' }}>
-                                        {comment.content}
-                                    </td>
-
-                                    <td>
-                                        <span className="small-text">
-                                            {comment.nickname}
-                                        </span>
+                                    <td
+                                        style={{
+                                            textAlign: 'left',
+                                            maxWidth: '0',
+                                            overflow: 'hidden',
+                                            textOverflow: 'ellipsis',
+                                            whiteSpace: 'nowrap',
+                                        }}
+                                        title={comment.content}
+                                    >
+                                        {comment.content.length > 20
+                                            ? `${comment.content.slice(0, 20)}...`
+                                            : comment.content}
                                     </td>
 
                                     <td>

@@ -178,54 +178,56 @@ function WeatherOnly() {
 
                     <section className="content-box">
                         <h3 className="section-title">시간별 날씨</h3>
-                        <table className="common-table">
-                            <thead>
-                                <tr>
-                                    <th>시간</th>
-                                    <th>날씨</th>
-                                    <th>기온</th>
-                                    <th>체감온도</th>
-                                    <th>습도</th>
-                                    <th>강수량</th>
-                                    <th>강수확률</th>
-                                    <th>풍속</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {weatherData.map((weather) => (
-                                    <tr key={weather.time}>
-                                        <td
-                                            style={{
-                                                color: new Date(weather.time).getHours() === 0
-                                                    ? 'var(--color-accent)'
-                                                    : 'inherit',
-                                            }}
-                                        >
-                                            {new Date(weather.time).toLocaleTimeString(
-                                                'ko-KR',
-                                                {
-                                                    hour: '2-digit',
-                                                    minute: '2-digit',
-                                                    hour12: false,
-                                                }
-                                            )}
-                                        </td>
-                                        <td>
-                                            {getWeatherEmoji(weather.weather_code)}{' '}
-                                            <span className="small-text">
-                                                {getWeatherDescription(weather.weather_code)}
-                                            </span>
-                                        </td>
-                                        <td>{weather.temperature}°C</td>
-                                        <td>{weather.apparent_temperature}°C</td>
-                                        <td>{weather.relative_humidity}%</td>
-                                        <td>{weather.precipitation_mm}mm</td>
-                                        <td>{weather.precipitation_probability}%</td>
-                                        <td>{weather.wind_speed}m/s</td>
+                        <div className="weather-table-scroll">
+                            <table className="common-table">
+                                <thead>
+                                    <tr>
+                                        <th>시간</th>
+                                        <th>날씨</th>
+                                        <th>기온</th>
+                                        <th>체감온도</th>
+                                        <th>습도</th>
+                                        <th>강수량</th>
+                                        <th>강수확률</th>
+                                        <th>풍속</th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    {weatherData.map((weather) => (
+                                        <tr key={weather.time}>
+                                            <td
+                                                style={{
+                                                    color: new Date(weather.time).getHours() === 0
+                                                        ? 'var(--color-accent)'
+                                                        : 'inherit',
+                                                }}
+                                            >
+                                                {new Date(weather.time).toLocaleTimeString(
+                                                    'ko-KR',
+                                                    {
+                                                        hour: '2-digit',
+                                                        minute: '2-digit',
+                                                        hour12: false,
+                                                    }
+                                                )}
+                                            </td>
+                                            <td>
+                                                {getWeatherEmoji(weather.weather_code)}{' '}
+                                                <span className="small-text">
+                                                    {getWeatherDescription(weather.weather_code)}
+                                                </span>
+                                            </td>
+                                            <td>{weather.temperature}°C</td>
+                                            <td>{weather.apparent_temperature}°C</td>
+                                            <td>{weather.relative_humidity}%</td>
+                                            <td>{weather.precipitation_mm}mm</td>
+                                            <td>{weather.precipitation_probability}%</td>
+                                            <td>{weather.wind_speed}m/s</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
                     </section>
                 </>
             )}

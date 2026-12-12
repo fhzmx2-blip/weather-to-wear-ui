@@ -240,6 +240,44 @@
     background-color: var(--color-sky);
 }
 
+.weather-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.weather-table-scroll table {
+    min-width: 760px;
+    white-space: nowrap;
+}
+
+.weather-table-scroll::-webkit-scrollbar {
+    height: 6px;
+}
+
+.weather-table-scroll::-webkit-scrollbar-thumb {
+    background-color: #aaa;
+    border-radius: 4px;
+}
+
+.closet-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.closet-table {
+    width: 100%;
+    min-width: 500px;
+    table-layout: fixed;
+}
+
+.closet-table th,
+.closet-table td {
+    overflow-wrap: break-word;
+}
+
 /* 게시판 테이블 */
 .board-table {
     table-layout: fixed;
@@ -508,6 +546,43 @@
     background-color: var(--color-sky);
     color: var(--color-primary);
     font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    /* 마이페이지 전체를 세로 배치 */
+    .mypage-layout {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 16px;
+    }
+
+    /* 왼쪽 사이드바를 위쪽으로 이동 */
+    .mypage-sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* 메뉴를 2열 그리드로 배치 */
+    .mypage-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .mypage-menu-button {
+        width: 100%;
+        min-width: 0;
+        padding: 12px 6px;
+        font-size: 14px;
+    }
+
+    /* 실제 콘텐츠 영역 */
+    .mypage-content {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
 }
 
 .mypage-content {
