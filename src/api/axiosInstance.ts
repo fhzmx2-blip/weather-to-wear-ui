@@ -2,7 +2,11 @@ import axios from 'axios'
 import useAuthStore from '../stores/authStore'
 
 const api = axios.create({
-    baseURL: 'http://localhost:8090',
+    //로컬 돌릴 땐 이 주소로
+    // baseURL: 'http://localhost:8090',
+
+    // 배포 시 사용
+    baseURL: '/',
     headers: {
         'Content-Type': 'application/json',
     },
